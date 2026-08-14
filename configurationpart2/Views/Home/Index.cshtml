@@ -1,0 +1,29 @@
+@model configurationpart2.Models.Stock
+
+@{
+    ViewData["Title"] = $"{Model.Symbol} Quote";
+    string changeClass = Model.Change >= 0 ? "positive" : "negative";
+}
+
+<section class="quote-card">
+    <header class="quote-header">
+        <div>
+            <p class="quote-label">Stock quote</p>
+            <h1>@Model.Symbol</h1>
+        </div>
+        <div class="quote-current">
+            <strong>@Model.CurrentPrice.ToString("N2")</strong>
+            <span class="@changeClass">
+                @Model.Change.ToString("+0.00;-0.00;0.00")
+                (@Model.PercentChange.ToString("+0.00;-0.00;0.00")%)
+            </span>
+        </div>
+    </header>
+
+    <dl class="quote-details">
+        <div><dt>Open</dt><dd>@Model.OpenPrice.ToString("N2")</dd></div>
+        <div><dt>High</dt><dd>@Model.HighPrice.ToString("N2")</dd></div>
+        <div><dt>Low</dt><dd>@Model.LowPrice.ToString("N2")</dd></div>
+        <div><dt>Previous close</dt><dd>@Model.PreviousClosePrice.ToString("N2")</dd></div>
+    </dl>
+</section>

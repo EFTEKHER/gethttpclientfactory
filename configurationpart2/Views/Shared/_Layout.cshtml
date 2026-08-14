@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewBag.Title</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+          integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" />
+ <link rel="stylesheet" href="~/Stylesheet.css" />
+    <style>
+           
+    </style>
+
+    @RenderSection("Styles", required: false)
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- Left Side -->
+        <aside class="flex-1">
+
+            <div class="sidebar-title">
+                <i class="fa-solid fa-layer-group"></i>
+                Menu
+            </div>
+
+            <ul class="sidebar-menu">
+
+                <li>
+                    <a href="/">
+                        <i class="fa-solid fa-house"></i>
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/Home/About">
+                        <i class="fa-solid fa-circle-info"></i>
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/Home/Contact">
+                        <i class="fa-solid fa-envelope"></i>
+                        Contact
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <!-- Right Side -->
+        <main class="flex-2">
+
+            <div class="content-body">
+                @RenderBody()
+            </div>
+
+        </main>
+
+    </div>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>
